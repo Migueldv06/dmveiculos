@@ -1,0 +1,7 @@
+com/locadora/dao/ClienteDAO.class
+com/locadora/model/Veiculo.class
+com/locadora/config/Conexao.class
+com/locadora/controller/VeiculoServlet.class
+com/locadora/model/Cliente.class
+com/locadora/controller/ClienteServlet.class
+com/locadora/dao/VeiculoDAO.class
