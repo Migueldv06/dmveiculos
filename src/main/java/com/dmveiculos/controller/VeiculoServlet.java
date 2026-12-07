@@ -1,48 +1,44 @@
-package com.locadora.controller;
+package com.dmveiculos.controller;
 
-import com.locadora.dao.VeiculoDAO;
-import com.locadora.model.Veiculo;
+import com.dmveiculos.dao.LocacaoDAO;
+import com.dmveiculos.dao.VeiculoDAO;
+import com.dmveiculos.model.Usuario;
+import com.dmveiculos.model.Veiculo;
+import com.dmveiculos.util.Web;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.*;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.sql.SQLException;
+import java.time.LocalDate;
 
-@WebServlet("/veiculos")
+/** Página de detalhes de um veículo (pública), com o formulário para alugar. */
+@WebServlet("/veiculo")
 public class VeiculoServlet extends HttpServlet {
-    private VeiculoDAO dao = new VeiculoDAO();
+
+    private final VeiculoDAO veiculoDAO = new VeiculoDAO();
+    private final LocacaoDAO locacaoDAO = new LocacaoDAO();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String acao = req.getParameter("acao");
+        Integer id = Web.inteiro(req, "id");
         try {
-            if ("excluir".equals(acao)) {
-                int id = Integer.parseInt(req.getParameter("id"));
-                dao.excluir(id);
+            Veiculo v = id == null ? null : veiculoDAO.buscarPorId(id);
+            Usuario u = Web.usuarioLogado(req);
+            boolean dono = u != null && (u.isAdmin() || u.getId() == (v == null ? -1 : v.getLocadorId()));
+            if (v == null || (!v.isAtivo() && !dono)) {
+                resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Veículo não encontrado.");
+                return;
             }
-            req.setAttribute("veiculos", dao.listar());
-            req.getRequestDispatcher("veiculos.jsp").forward(req, resp);
-        } catch (Exception e) {
+            req.setAttribute("veiculo", v);
+            req.setAttribute("reservas", locacaoDAO.reservasFuturas(v.getId()));
+        } catch (SQLException e) {
             throw new ServletException(e);
         }
-    }
-
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        try {
-            req.setCharacterEncoding("UTF-8");
-            Veiculo v = new Veiculo();
-            v.setModelo(req.getParameter("modelo"));
-            v.setMarca(req.getParameter("marca"));
-            v.setPlaca(req.getParameter("placa"));
-            v.setAno(Integer.parseInt(req.getParameter("ano")));
-            v.setValorDiaria(Double.parseDouble(req.getParameter("valorDiaria")));
-            v.setStatus(req.getParameter("status"));
-
-            dao.salvar(v);
-            resp.sendRedirect("veiculos");
-        } catch (Exception e) {
-            throw new ServletException(e);
-        }
+        req.setAttribute("hoje", LocalDate.now().toString());
+        Web.render(req, resp, "veiculo");
     }
 }

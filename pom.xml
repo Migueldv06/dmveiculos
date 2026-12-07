@@ -3,19 +3,20 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.locadora</groupId>
-    <artifactId>locadora-veiculos</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <groupId>com.dmveiculos</groupId>
+    <artifactId>dmveiculos</artifactId>
+    <version>1.0</version>
     <packaging>war</packaging>
+    <name>DM Veículos - Locadora de Veículos</name>
 
     <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+        <maven.compiler.release>11</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
 
     <dependencies>
-        <!-- Java Servlet API -->
+        <!-- API de Servlets (fornecida pelo Tomcat) -->
         <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
@@ -23,14 +24,14 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Driver MySQL Connector -->
+        <!-- Driver JDBC do MySQL -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <version>8.3.0</version>
         </dependency>
 
-        <!-- JSTL para tags em JSP -->
+        <!-- JSTL (tags c:, fmt:, fn: nas JSPs) -->
         <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>jstl</artifactId>
@@ -39,9 +40,20 @@
     </dependencies>
 
     <build>
-        <finalName>locadora-veiculos</finalName>
+        <finalName>dmveiculos</finalName>
         <plugins>
-            <!-- Cargo Maven Plugin para executar com 'mvn cargo:run' -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+
+            <!-- Cargo: sobe um Tomcat 9 com o comando  mvn package cargo:run -->
             <plugin>
                 <groupId>org.codehaus.cargo</groupId>
                 <artifactId>cargo-maven3-plugin</artifactId>
@@ -58,8 +70,8 @@
                     </configuration>
                     <deployables>
                         <deployable>
-                            <groupId>com.locadora</groupId>
-                            <artifactId>locadora-veiculos</artifactId>
+                            <groupId>com.dmveiculos</groupId>
+                            <artifactId>dmveiculos</artifactId>
                             <type>war</type>
                             <properties>
                                 <context>/</context>

@@ -1,0 +1,12 @@
+</main>
+
+<footer class="rodape mt-5 py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span><strong class="text-white">DM Veículos</strong> · Locadora de Veículos</span>
+        <span>Trabalho acadêmico — Eduardo e Miguel</span>
+    </div>
+</footer>
+
+<script src="${ctx}/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

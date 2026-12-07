@@ -1,0 +1,241 @@
+/* ============================================================
+   DM Veículos — estilo próprio (complementa o Bootstrap 5)
+   ============================================================ */
+:root {
+    --dm-azul: #0f1f3d;
+    --dm-azul-2: #1b3566;
+    --dm-destaque: #f5a524;
+    --dm-destaque-escuro: #d98b0b;
+    --dm-fundo: #f4f6fa;
+    --dm-borda: #e3e8f0;
+    --bs-body-font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bs-primary: #1b3566;
+    --bs-primary-rgb: 27, 53, 102;
+    --bs-link-color: #1b3566;
+    --bs-link-hover-color: #0f1f3d;
+}
+
+body {
+    background: var(--dm-fundo);
+    color: #1d2433;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main { flex: 1; }
+
+/* ---------- botões ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--dm-azul-2);
+    --bs-btn-border-color: var(--dm-azul-2);
+    --bs-btn-hover-bg: var(--dm-azul);
+    --bs-btn-hover-border-color: var(--dm-azul);
+    --bs-btn-active-bg: var(--dm-azul);
+}
+.btn-destaque {
+    --bs-btn-bg: var(--dm-destaque);
+    --bs-btn-border-color: var(--dm-destaque);
+    --bs-btn-color: #1d1300;
+    --bs-btn-hover-bg: var(--dm-destaque-escuro);
+    --bs-btn-hover-border-color: var(--dm-destaque-escuro);
+    --bs-btn-hover-color: #1d1300;
+    --bs-btn-active-bg: var(--dm-destaque-escuro);
+    font-weight: 600;
+}
+.btn { border-radius: .6rem; }
+
+/* ---------- navbar ---------- */
+.navbar-dm {
+    background: var(--dm-azul);
+}
+.navbar-dm .navbar-brand {
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.navbar-dm .navbar-brand .marca {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem; height: 2rem;
+    border-radius: .55rem;
+    background: var(--dm-destaque);
+    color: var(--dm-azul);
+    font-size: .95rem;
+    margin-right: .45rem;
+}
+.navbar-dm .nav-link { color: rgba(255,255,255,.78); font-weight: 500; }
+.navbar-dm .nav-link:hover, .navbar-dm .nav-link.active { color: #fff; }
+.badge-perfil { font-size: .65rem; letter-spacing: .05em; text-transform: uppercase; }
+
+/* ---------- topo do catálogo ---------- */
+.hero {
+    background:
+        radial-gradient(ellipse at 85% 10%, rgba(245,165,36,.25), transparent 55%),
+        linear-gradient(135deg, var(--dm-azul) 0%, var(--dm-azul-2) 100%);
+    color: #fff;
+    padding: 3rem 0 4.5rem;
+}
+.hero h1 { font-weight: 800; letter-spacing: -.03em; }
+.hero p { color: rgba(255,255,255,.75); }
+.busca-principal {
+    margin-top: -2.75rem;
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px rgba(15,31,61,.12);
+}
+.busca-principal label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #6b7487; }
+
+/* ---------- filtros ---------- */
+.filtros {
+    border: 1px solid var(--dm-borda);
+    border-radius: 1rem;
+    background: #fff;
+}
+.filtros h6 { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #6b7487; }
+.chip-check input { display: none; }
+.chip-check label {
+    display: inline-block;
+    padding: .3rem .8rem;
+    border: 1px solid var(--dm-borda);
+    border-radius: 2rem;
+    font-size: .85rem;
+    cursor: pointer;
+    margin: 0 .25rem .4rem 0;
+    background: #fff;
+    transition: all .15s;
+}
+.chip-check input:checked + label {
+    background: var(--dm-azul-2);
+    border-color: var(--dm-azul-2);
+    color: #fff;
+}
+
+/* ---------- cards de veículo ---------- */
+.card-veiculo {
+    border: 1px solid var(--dm-borda);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform .18s, box-shadow .18s;
+    background: #fff;
+}
+.card-veiculo:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,31,61,.12); }
+.card-veiculo .foto {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #e9edf4;
+    overflow: hidden;
+}
+.card-veiculo .foto img { width: 100%; height: 100%; object-fit: cover; }
+.card-veiculo .foto .badge { position: absolute; top: .75rem; left: .75rem; }
+.card-veiculo .foto .badge.alugado { left: auto; right: .75rem; }
+.card-veiculo .titulo { font-weight: 700; font-size: 1.05rem; margin-bottom: .15rem; }
+.card-veiculo .specs { font-size: .82rem; color: #6b7487; }
+.card-veiculo .specs i { color: var(--dm-azul-2); }
+.preco { font-weight: 800; font-size: 1.35rem; color: var(--dm-azul); letter-spacing: -.02em; }
+.preco small { font-weight: 500; font-size: .8rem; color: #6b7487; }
+
+/* ---------- detalhe ---------- */
+.foto-detalhe {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #e9edf4;
+    aspect-ratio: 16 / 10;
+}
+.foto-detalhe img { width: 100%; height: 100%; object-fit: cover; }
+.spec-box {
+    background: #fff;
+    border: 1px solid var(--dm-borda);
+    border-radius: .8rem;
+    padding: .8rem;
+    text-align: center;
+    height: 100%;
+}
+.spec-box i { font-size: 1.3rem; color: var(--dm-azul-2); }
+.spec-box .rotulo { font-size: .72rem; color: #6b7487; text-transform: uppercase; letter-spacing: .04em; }
+.spec-box .valor { font-weight: 700; }
+.card-aluguel {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px rgba(15,31,61,.10);
+    position: sticky;
+    top: 1rem;
+}
+.resumo-valor { background: var(--dm-fundo); border-radius: .7rem; }
+
+/* ---------- painéis / tabelas ---------- */
+.card-painel {
+    border: 1px solid var(--dm-borda);
+    border-radius: 1rem;
+    background: #fff;
+}
+.stat {
+    border: 1px solid var(--dm-borda);
+    border-radius: 1rem;
+    background: #fff;
+    padding: 1.2rem;
+    height: 100%;
+}
+.stat .icone {
+    width: 2.6rem; height: 2.6rem;
+    border-radius: .7rem;
+    display: grid; place-items: center;
+    font-size: 1.2rem;
+}
+.stat .numero { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; }
+.stat .rotulo { color: #6b7487; font-size: .85rem; }
+.thumb {
+    width: 72px; height: 46px;
+    border-radius: .45rem;
+    object-fit: cover;
+    background: #e9edf4;
+}
+.table > :not(caption) > * > * { padding: .75rem .75rem; }
+.table thead th {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #6b7487;
+    font-weight: 700;
+    background: #f8fafc;
+}
+.page-title { font-weight: 800; letter-spacing: -.02em; }
+
+/* ---------- login / cadastro ---------- */
+.auth-wrap { max-width: 460px; }
+.auth-card { border: 0; border-radius: 1.2rem; box-shadow: 0 12px 30px rgba(15,31,61,.10); }
+.contas-demo button { font-size: .8rem; }
+
+.form-control, .form-select { border-radius: .6rem; }
+.form-label { font-weight: 600; font-size: .9rem; }
+
+footer.rodape {
+    background: var(--dm-azul);
+    color: rgba(255,255,255,.6);
+    font-size: .85rem;
+}
+
+.vazio {
+    border: 2px dashed var(--dm-borda);
+    border-radius: 1rem;
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #6b7487;
+    background: #fff;
+}
+.vazio i { font-size: 2.5rem; color: #b5bfcf; }
+
+.card-veiculo .preco { font-size: 1.2rem; }
+
+/* Paleta própria também em links, botões contornados e switches */
+a { color: var(--dm-azul-2); }
+a:hover { color: var(--dm-azul); }
+.navbar-dm a, .btn, .dropdown-item { text-decoration: none; }
+.btn-outline-primary {
+    --bs-btn-color: var(--dm-azul-2);
+    --bs-btn-border-color: var(--dm-azul-2);
+    --bs-btn-hover-bg: var(--dm-azul-2);
+    --bs-btn-hover-border-color: var(--dm-azul-2);
+    --bs-btn-active-bg: var(--dm-azul);
+    --bs-btn-active-border-color: var(--dm-azul);
+}
+.form-check-input:checked { background-color: var(--dm-azul-2); border-color: var(--dm-azul-2); }
+.form-control:focus, .form-select:focus { border-color: #7d93bf; box-shadow: 0 0 0 .2rem rgba(27,53,102,.15); }
