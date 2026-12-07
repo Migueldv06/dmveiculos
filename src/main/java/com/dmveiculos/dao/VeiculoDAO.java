@@ -1,7 +1,7 @@
-package com.locadora.dao;
+package com.dmveiculos.dao;
 
-import com.locadora.config.Conexao;
-import com.locadora.model.Veiculo;
+import com.dmveiculos.model.Veiculo;
+import com.dmveiculos.util.ConexaoBD;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -9,43 +9,71 @@ import java.util.List;
 
 public class VeiculoDAO {
 
-    public void salvar(Veiculo v) throws SQLException {
-        String sql = "INSERT INTO veiculos (modelo, marca, placa, ano, valor_diaria, status) VALUES (?, ?, ?, ?, ?, ?)";
-        try (Connection conn = Conexao.getConexao(); PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, v.getModelo());
-            stmt.setString(2, v.getMarca());
-            stmt.setString(3, v.getPlaca());
-            stmt.setInt(4, v.getAno());
-            stmt.setDouble(5, v.getValorDiaria());
-            stmt.setString(6, v.getStatus() != null ? v.getStatus() : "DISPONIVEL");
-            stmt.executeUpdate();
-        }
-    }
-
-    public List<Veiculo> listar() throws SQLException {
+    // Busca pública de veículos disponíveis com filtros dinâmicos
+    public List<Veiculo> buscarDisponiveisComFiltro(String busca, String categoria, Double precoMax) {
         List<Veiculo> lista = new ArrayList<>();
-        String sql = "SELECT * FROM veiculos";
-        try (Connection conn = Conexao.getConexao(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
-            while (rs.next()) {
-                lista.add(new Veiculo(
-                    rs.getInt("id"),
-                    rs.getString("modelo"),
-                    rs.getString("marca"),
-                    rs.getString("placa"),
-                    rs.getInt("ano"),
-                    rs.getDouble("valor_diaria"),
-                    rs.getString("status")
-                ));
+        StringBuilder sql = new StringBuilder("SELECT * FROM veiculos WHERE disponivel = TRUE ");
+
+        if (busca != null && !busca.trim().isEmpty()) {
+            sql.append(" AND (LOWER(modelo) LIKE ? OR LOWER(marca) LIKE ?)");
+        }
+        if (categoria != null && !categoria.trim().isEmpty()) {
+            sql.append(" AND categoria = ?");
+        }
+        if (precoMax != null && precoMax > 0) {
+            sql.append(" AND preco_diaria <= ?");
+        }
+
+        try (Connection conn = ConexaoBD.getConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
+
+            int paramIndex = 1;
+            if (busca != null && !busca.trim().isEmpty()) {
+                String term = "%" + busca.toLowerCase().trim() + "%";
+                stmt.setString(paramIndex++, term);
+                stmt.setString(paramIndex++, term);
             }
+            if (categoria != null && !categoria.trim().isEmpty()) {
+                stmt.setString(paramIndex++, categoria);
+            }
+            if (precoMax != null && precoMax > 0) {
+                stmt.setDouble(paramIndex++, precoMax);
+            }
+
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                Veiculo v = new Veiculo();
+                v.setId(rs.getInt("id"));
+                v.setModelo(rs.getString("modelo"));
+                v.setMarca(rs.getString("marca"));
+                v.setCategoria(rs.getString("categoria"));
+                v.setPrecoDiaria(rs.getDouble("preco_diaria"));
+                v.setImagemUrl(rs.getString("imagem_url"));
+                v.setDisponivel(rs.getBoolean("disponivel"));
+                v.setLocadorId(rs.getInt("locador_id"));
+                lista.add(v);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
         return lista;
     }
 
-    public void excluir(int id) throws SQLException {
-        String sql = "DELETE FROM veiculos WHERE id=?";
-        try (Connection conn = Conexao.getConexao(); PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, id);
-            stmt.executeUpdate();
+    // Inserção de novos anúncios por Locadores
+    public boolean cadastrarVeiculo(Veiculo v) {
+        String sql = "INSERT INTO veiculos (modelo, marca, categoria, preco_diaria, imagem_url, locador_id) VALUES (?, ?, ?, ?, ?, ?)";
+        try (Connection conn = ConexaoBD.getConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, v.getModelo());
+            stmt.setString(2, v.getMarca());
+            stmt.setString(3, v.getCategoria());
+            stmt.setDouble(4, v.getPrecoDiaria());
+            stmt.setString(5, v.getImagemUrl());
+            stmt.setInt(6, v.getLocadorId());
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
         }
     }
 }
